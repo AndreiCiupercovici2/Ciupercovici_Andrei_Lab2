@@ -30,9 +30,8 @@ namespace Ciupercovici_Andrei_Lab2.Pages.Categories
         {
             CategoryData = new CategoryIndexData();
             CategoryData.Categories = await _context.Category
-                .Include(i => i.BookCategories)
-                    .ThenInclude(b => b.Book)
-                        .ThenInclude(a => a.Author)
+                .Include(i => i.Books)
+                    .ThenInclude(c => c.Author)
                 .OrderBy(i => i.CategoryName)
                 .ToListAsync();
 
@@ -41,7 +40,7 @@ namespace Ciupercovici_Andrei_Lab2.Pages.Categories
                 CategoryID = id.Value;
                 Category category = CategoryData.Categories
                     .Where(i => i.ID == id.Value).Single();
-                CategoryData.Books = category.BookCategories.Select(s => s.Book);
+                CategoryData.Books = category.Books;
             }
         }
     }

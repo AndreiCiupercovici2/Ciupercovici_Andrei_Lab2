@@ -54,6 +54,9 @@ namespace Ciupercovici_Andrei_Lab2.Migrations
                     b.Property<int?>("AuthorID")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CategoryID")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(6, 2)");
 
@@ -70,6 +73,8 @@ namespace Ciupercovici_Andrei_Lab2.Migrations
                     b.HasKey("ID");
 
                     b.HasIndex("AuthorID");
+
+                    b.HasIndex("CategoryID");
 
                     b.HasIndex("PublisherID");
 
@@ -139,6 +144,10 @@ namespace Ciupercovici_Andrei_Lab2.Migrations
                         .WithMany("Books")
                         .HasForeignKey("AuthorID");
 
+                    b.HasOne("Ciupercovici_Andrei_Lab2.Models.Category", null)
+                        .WithMany("Books")
+                        .HasForeignKey("CategoryID");
+
                     b.HasOne("Ciupercovici_Andrei_Lab2.Models.Publisher", "Publisher")
                         .WithMany("Books")
                         .HasForeignKey("PublisherID");
@@ -180,6 +189,8 @@ namespace Ciupercovici_Andrei_Lab2.Migrations
             modelBuilder.Entity("Ciupercovici_Andrei_Lab2.Models.Category", b =>
                 {
                     b.Navigation("BookCategories");
+
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("Ciupercovici_Andrei_Lab2.Models.Publisher", b =>
